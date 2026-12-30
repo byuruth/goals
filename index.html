@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>2027 goals</title>
   <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="2027 goals">
   <meta name="theme-color" content="#cfc8c5">
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="">
@@ -201,7 +203,7 @@ dialog[open],dialog form{display:grid;grid-template-columns:minmax(0,1fr);gap:16
 /* journal */
 #app,#signinScreen{display:none}
 #loadingScreen,#signinScreen{align-items:center;justify-content:center;min-height:100vh;padding:24px}#loadingScreen{display:flex;flex-direction:column;gap:22px;text-align:center}#loadingSlow{max-width:320px}#loadingSlow p{margin:0 0 16px}
-#homeIcon{background:var(--card);border-radius:16px;padding:18px 20px;text-align:left}#homeIcon p{margin:0 0 10px}#homeIcon ol{margin:0;padding-left:20px;display:grid;gap:10px}
+#signinNote{margin:0;max-width:320px;background:var(--card);border-radius:14px;padding:12px 16px}
 .spinner{width:36px;height:36px;border:1px solid var(--hair);border-top-color:#fff;border-radius:50%;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .signin-card{text-align:center;max-width:420px;width:100%;display:flex;flex-direction:column;align-items:center;gap:22px}
 .signin-title{color:#fff;font:400 clamp(64px,17vw,92px)/.9 var(--serif);letter-spacing:-.02em}.signin-title em{display:block}
@@ -260,7 +262,7 @@ dialog[open],dialog form{display:grid;grid-template-columns:minmax(0,1fr);gap:16
     <div class="signin-title">2027 <em>goals</em></div>
     <i class="hair"></i>
     <p class="signin-tagline">A quiet place to reflect on<br>the blessings of each day.</p>
-    <div id="homeIcon" hidden><p>Google can’t finish signing in from this icon. Two steps fix it:</p><ol><li>Open <strong id="homeAddress"></strong> in Safari and sign in there.</li><li>Delete this icon. In Safari, tap Share, then Add to Home Screen, and turn off Open as Web App if you see it.</li></ol></div>
+    <p id="signinNote" role="alert" hidden></p>
     <button class="google-btn" id="googleBtn" onclick="signIn()">
       <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
         <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
@@ -414,6 +416,60 @@ Goals.dates = (() => {
   const valid = iso => typeof iso === 'string' && /^\d{4}-\d\d-\d\d$/.test(iso) && !isNaN(utc(iso)) && add(iso, 0) === iso;
   const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   return { today, add, diff, dow, monday, short, long, fmt, valid, DAYS };
+})();
+</script>
+<script>
+// Signing in with Google, so that a phone never waits on a hidden helper page.
+// Firebase loads Google's sign-in helper before it says whether anyone is signed in, on iPhones and in Safari. When that helper stalls, the
+// app stays on its loading screen for good, and a pop-up window can't report back either. So:
+//   1. The helper is put off until someone has been told apart from no one, which needs nothing from Google's helper.
+//   2. On an iPhone or iPad, Google opens as a full page and comes back here, with no helper and no pop-up. The app's own address has to be
+//      on the sign-in client's list of redirect addresses in Google Cloud (see SIGN-IN-SETUP.md).
+//   3. If the phone's own storage doesn't answer, Firebase is told so after three seconds and uses its other place to keep the sign-in.
+Goals.signin = (() => {
+  const CLIENT = '194974377876-4kipueal00m0nhk4udeaov6slormlmhe.apps.googleusercontent.com', KEY = 'goals-signin', ua = navigator.userAgent;
+  const phone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), full = !!CLIENT && (phone || navigator.standalone === true);
+  const box = () => document.getElementById('signinNote'), here = () => location.origin + location.pathname.replace(/index\.html$/, '');
+  const say = t => { const b = box(); if (b) { b.textContent = t; b.hidden = !t; } };
+  let auth, shim = false, wants = null, trouble = '';
+
+  // What Google sent back, taken out of the address at once so it isn't kept in the history or read as a page of the app.
+  (function back() {
+    const p = new URLSearchParams(location.hash.slice(1)); if (!p.has('state') || !(p.has('access_token') || p.has('error'))) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    let sent = {}; try { sent = JSON.parse(localStorage.getItem(KEY)) || {}; localStorage.removeItem(KEY); } catch { /* no storage */ }
+    if (!sent.state || sent.state !== p.get('state') || Date.now() - sent.at > 15 * 60000) trouble = 'That sign-in ran out. Please try again.';
+    else if (p.get('access_token')) wants = p.get('access_token');
+    else if (p.get('error') !== 'access_denied') trouble = 'Google couldn’t finish signing in. Please try again.';
+  })();
+
+  function storage() { // an open that never answers counts as "not available"
+    try {
+      const real = indexedDB.open; let stuck = false;
+      indexedDB.open = function (...a) { const r = real.apply(indexedDB, a), fail = () => { stuck = true; r.dispatchEvent(new Event('error')); }, t = setTimeout(fail, stuck ? 0 : 3000); for (const e of ['success', 'error', 'upgradeneeded']) r.addEventListener(e, () => clearTimeout(t)); return r; };
+    } catch { /* nothing to guard */ }
+  }
+  return {
+    // Before firebase.auth(): an answer of "not now" where the helper would load, which Firebase takes in its stride.
+    before() { storage(); if (!window.gapi) { shim = true; window.gapi = { load: (name, o) => o.ontimeout() }; } },
+    // The first word on who is signed in. Resolves to true if a sign-in is still being finished and the loading screen should stay.
+    first(a, user) {
+      auth = a; if (shim) { shim = false; delete window.gapi; }
+      if (user) { wants = null; return false; }
+      if (wants) { const t = wants; wants = null; auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(null, t)).catch(e => { hide('loadingScreen'); show('signinScreen'); say(`Sign-in didn’t finish (${String(e && e.code || 'unknown').replace(/^auth\//, '')}). Please try again.`); }); return true; }
+      if (trouble) { say(trouble); trouble = ''; }
+      if (!full) try { auth._delegate._popupRedirectResolver._initialize(auth._delegate).catch(() => {}); } catch { /* it loads at the press instead */ } // ready by the time of the press, or Safari blocks the window
+      return false;
+    },
+    press() {
+      say('');
+      if (!full) return auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => { if (!/popup-closed|cancelled/.test(e.code || '')) say('Sign-in didn’t finish: ' + e.message); });
+      const state = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('');
+      try { localStorage.setItem(KEY, JSON.stringify({ state, at: Date.now() })); } catch { return say('Your browser isn’t letting this page save anything, so it can’t keep you signed in. Private browsing can cause that.'); }
+      this.go('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: CLIENT, redirect_uri: here(), response_type: 'token', scope: 'openid email profile', state, prompt: 'select_account' }));
+    },
+    go: u => location.assign(u),
+  };
 })();
 </script>
 <script>
@@ -2991,6 +3047,7 @@ Goals.calendar = (() => {
   };
 
   firebase.initializeApp(firebaseConfig);
+  Goals.signin.before();
   const auth = firebase.auth();
   const db   = firebase.database();
 
@@ -3010,6 +3067,7 @@ Goals.calendar = (() => {
 
   // ── Auth ──────────────────────────────────────────────────────────
   auth.onAuthStateChanged(user => {
+    if (Goals.signin.first(auth, user)) return;
     hide('loadingScreen');
     if (user) {
       currentUID = user.uid;
@@ -3023,13 +3081,8 @@ Goals.calendar = (() => {
     }
   });
 
-  if (navigator.standalone === true) {
-    document.getElementById('homeAddress').textContent = location.host + location.pathname.replace(/\/(index\.html)?$/, '');
-    document.getElementById('homeIcon').hidden = false; document.getElementById('googleBtn').hidden = true;
-  }
   function signIn() {
-    auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
-      .catch(err => alert('Sign-in failed: ' + err.message));
+    return Goals.signin.press();
   }
   function signOut() { auth.signOut(); }
 
