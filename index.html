@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>2027 goals</title>
   <meta name="robots" content="noindex">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="2027 goals">
   <meta name="theme-color" content="#cfc8c5">
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="">
@@ -85,9 +83,9 @@ button.open{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:ce
 .aside{text-align:center;margin:-28px auto 36px}.pickers{margin:0}dialog .people li{grid-template-columns:72px minmax(0,1fr) 44px;align-items:center;padding:4px 0}dialog .people .x{border:0;background:none;font-size:20px;padding:0}
 button:disabled{opacity:.5;cursor:default}
 /* the way around: a bar at the bottom of a phone, a column beside everything on a Mac */
-#sections{position:fixed;left:0;right:0;bottom:0;z-index:4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:rgba(243,239,237,.94);border-top:1px solid var(--line)}
+#sections{position:fixed;left:0;right:0;bottom:0;z-index:4;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:rgba(243,239,237,.94);border-top:1px solid var(--line)}
 #sections button{flex-direction:column;gap:2px;min-height:56px;padding:4px 0;border:0;border-radius:14px;background:none;font-size:13px;font-weight:400;color:var(--mute)}
-#sections svg,.pen{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}#sections svg{width:25px;height:25px}
+#sections svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}#sections svg{width:25px;height:25px}
 #sections [aria-current]{color:var(--ink);font-weight:600}#sections [aria-current] svg{stroke-width:1.9}
 #app{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 @media(min-width:760px){dialog{margin:0 0 0 auto;width:480px;height:100vh;max-height:none;border-radius:22px 0 0 22px;padding:26px;align-content:start}}
@@ -100,20 +98,19 @@ button:disabled{opacity:.5;cursor:default}
 .strip span{font-size:13px;font-weight:400}.strip b{font:400 25px/1.05 var(--serif)}.strip i{width:7px;height:7px;border-radius:50%;margin-top:2px;border:1px solid transparent}.strip .some{border-color:var(--ink)}.strip .full{background:var(--ink)}.strip .now{background:var(--card);border-color:var(--hair)}
 #today-list .over{text-align:center}#today-list .todo{margin-top:12px}
 /* calendar: each kind of thing has one color, everywhere */
-.k-ex{--k:#6b5550;--kt:rgba(107,85,80,.17)}.k-food{--k:#8f6f47;--kt:rgba(176,140,92,.22)}.k-todo{--k:#50728f;--kt:rgba(93,127,158,.2)}.k-journal{--k:#a3596a;--kt:rgba(168,99,110,.18)}
+.k-ex{--k:#6b5550;--kt:rgba(107,85,80,.17)}.k-food{--k:#8f6f47;--kt:rgba(176,140,92,.22)}.k-todo{--k:#50728f;--kt:rgba(93,127,158,.2)}
 .calhead{padding:22px 0 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:center}
 .calnav{display:flex;gap:4px;align-items:center;max-width:100%}.calnav .arrow{flex:none;width:44px}.calnav h1{white-space:nowrap;font-size:clamp(33px,8.6vw,52px);text-align:center}.arrow{border:0;background:none;font-size:28px;padding:0;color:var(--ink)}
 .switch{display:flex;gap:4px}.switch button{min-width:104px;border-color:transparent;border-radius:50%;background:none;padding:0 26px;font:400 23px/1 var(--serif)}.switch .on{border-color:var(--ink);font-style:italic}
 .calsum{font-size:15px;text-align:center}.calacts:empty{display:none}
 .ev{display:flex;align-items:flex-start;justify-content:flex-start;gap:7px;width:100%;min-height:0;padding:5px 9px 5px 8px;border:0;border-radius:9px;background:var(--kt);color:var(--ink);font-size:14px;font-weight:500;line-height:1.3;text-align:left}
 .ev i,.key i,.mday .dots i{flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--k);background:none}.ev i{margin-top:4px}.ev.done i,.key .done,.mday .dots .done{background:var(--k)}.ev span{overflow-wrap:anywhere}.ev.soft{background:none;font-weight:400}.ev.done span{color:var(--mute)}.ev small{margin-left:auto;font-size:13px;line-height:1.4;font-weight:400;color:var(--mute)}
-.pen{width:15px;height:15px;color:#a3596a}
 .weekgrid{display:grid;grid-template-columns:58px minmax(0,1fr)}.lane-name{display:none}
 .wday{grid-column:1/3;grid-row:var(--p)/span 6;min-height:62px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0}.wday.now{border-color:var(--ink)}.wday.past{background:rgba(255,255,255,.4)}.wday.over,.mday.over{outline:2px dashed var(--deep);outline-offset:-3px}
 .whead{grid-column:1;grid-row:var(--p)/span 6;align-self:center;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:1px;pointer-events:none;z-index:1}.whead span{font-size:13px}.whead b{font:400 26px/1 var(--serif)}
 .wcell{grid-column:2;grid-row:var(--p);z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-content:start;padding:3px 8px 3px 0;pointer-events:none}.wcell .ev{pointer-events:auto}.wgap{grid-column:1;grid-row:var(--p);height:12px;margin-top:-4px}
 .monthgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.dow{font-size:13px;font-weight:400;text-align:center}
-.mcell{display:grid;grid-template-columns:minmax(0,1fr)}.mday{flex-direction:column;justify-content:flex-start;gap:5px;min-height:56px;padding:7px 0;border-radius:12px;border-color:transparent;background:var(--soft)}.mday b{font:400 21px/1 var(--serif)}.mday .pen{display:none}.mday .dots{gap:2px;flex-wrap:nowrap}.mday .dots i{width:8px;height:8px}
+.mcell{display:grid;grid-template-columns:minmax(0,1fr)}.mday{flex-direction:column;justify-content:flex-start;gap:5px;min-height:56px;padding:7px 0;border-radius:12px;border-color:transparent;background:var(--soft)}.mday b{font:400 21px/1 var(--serif)}.mday .dots{gap:2px;flex-wrap:nowrap}.mday .dots i{width:8px;height:8px}
 .out .mday{background:rgba(255,255,255,.22)}.out .mday b{color:var(--mute)}.mcell.now .mday{border-color:var(--ink)}.mcell.on .mday{background:#fff;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.mlines{display:none}
 .dayinline{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px}.dayinline .todo,#sheet .todo{margin:0}#sheet .todo{background:rgba(255,255,255,.7)}
 .key{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin:14px 0 4px}.key button{white-space:nowrap;border:0;background:none;gap:7px;padding:0 10px;font-size:14px;font-weight:400}.key .off{opacity:.65;text-decoration:line-through}.key .off i{background:none}.keynote{text-align:center;margin:0 auto 26px;font-size:14px}
@@ -123,10 +120,22 @@ button:disabled{opacity:.5;cursor:default}
 @media(min-width:760px){
 .calhead{grid-template-columns:minmax(0,1fr) auto;justify-items:start;gap:4px 20px}.calhead>.switch,.calhead>.calacts{grid-column:2;justify-self:end}.calsum{grid-row:2;text-align:left;padding-left:48px}.calacts{grid-row:2}
 .weekgrid{grid-template-columns:74px repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(var(--l),minmax(58px,auto));column-gap:6px;min-height:240px}.lane-name{display:block;grid-column:1;grid-row:var(--r);font:italic 400 18px/1.2 var(--serif);padding-top:9px}
-.wday{grid-column:var(--c);grid-row:1/-1;border-radius:16px}.whead{grid-column:var(--c);grid-row:1;align-self:start;padding:12px 0 8px}.whead span{font-size:14px}.whead b{font-size:36px}.whead b,.whead .pen{grid-row:2;grid-column:1}.whead .pen{justify-self:end;align-self:center;margin-right:14px}
+.wday{grid-column:var(--c);grid-row:1/-1;border-radius:16px}.whead{grid-column:var(--c);grid-row:1;align-self:start;padding:12px 0 8px}.whead span{font-size:14px}.whead b{font-size:36px}
 .ev small{display:none}.wcell{grid-column:var(--c);grid-row:var(--r);padding:6px 6px 0}.wgap{display:none}.ev{padding:7px 9px}.ev[draggable]{cursor:grab}.ev:hover{box-shadow:inset 0 0 0 1px var(--k)}
-.monthgrid{gap:6px}.mcell{min-height:128px}.mday,.mlines{grid-area:1/1}.mday{flex-direction:row;justify-content:flex-start;align-items:flex-start;padding:8px 10px}.mday b{font-size:23px}.mday .pen{display:block;margin:4px 0 0 auto}.mday .dots{display:none}
+.monthgrid{gap:6px}.mcell{min-height:128px}.mday,.mlines{grid-area:1/1}.mday{flex-direction:row;justify-content:flex-start;align-items:flex-start;padding:8px 10px}.mday b{font-size:23px}.mday .dots{display:none}
 .mlines{z-index:1;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:38px 6px 7px;pointer-events:none}.mlines .ev{pointer-events:auto;padding:3px 7px;font-size:13px}.mlines .ev span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mlines .ev i{width:7px;height:7px;margin-top:5px}.mlines small{font-size:13px;padding-left:8px}.mcell.on .mday{background:var(--soft);border-color:transparent;box-shadow:none}.mcell.now .mday{border-color:var(--ink)}.dayinline{display:none}}
+/* habits: filled is done, half-tone is some of it, an outline isn't done, and a dot doesn't count */
+.habits{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:8px 0 14px}.habit{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;justify-content:stretch;text-align:left;width:100%;padding:16px 18px;border-radius:16px;border-color:var(--line);background:var(--card);font-weight:400}
+.htop{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.htop strong{font:400 27px/1.1 var(--serif);overflow-wrap:anywhere}.htop b{font:400 34px/1 var(--serif)}.habit>small{color:var(--mute);font-size:15px}
+.hstrip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;margin-top:12px}.hstrip i{height:22px}.hends{display:flex;justify-content:space-between}.hends small,.hletters small{font-size:13px;color:var(--mute)}
+:is(.hstrip,.hgrid,.hkey) i{display:block;border-radius:3px;border:1px solid transparent}:is(.hstrip,.hgrid,.hkey,.hmonth) .done{background:var(--accent);border-color:var(--accent)}:is(.hstrip,.hgrid,.hkey,.hmonth) .part{background:#cdb9b4;border-color:#cdb9b4}:is(.hstrip,.hgrid,.hkey,.hmonth) .not{background:none;border-color:var(--hair)}:is(.hstrip,.hgrid,.hkey) .off{background:radial-gradient(circle,var(--hair) 0 1px,transparent 1.4px)}
+.hyear{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:64px;margin-top:12px}.hyear span{display:flex;align-items:flex-end;border-bottom:1px solid var(--hair)}.hyear i{display:block;width:100%;background:var(--accent);border-radius:4px 4px 0 0}.hletters{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;text-align:center}
+.hkey{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:14px;max-width:none}.hkey span{display:inline-flex;white-space:nowrap;align-items:center;gap:7px}.hkey i{flex:none;width:14px;height:14px}
+.hgrid{display:grid;grid-template-columns:16px repeat(31,minmax(0,1fr));gap:2px;align-items:center}.hgrid b{font-size:13px;font-weight:400;line-height:1;color:var(--mute)}.hgrid i{height:14px;border-radius:2px}.hgrid u{visibility:hidden}
+.hmonth{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.hmonth b{font-size:13px;font-weight:400;color:var(--mute)}.hmonth button,.hmonth span{display:grid;place-content:center;min-height:44px;padding:0;border:1px solid transparent;border-radius:12px;background:none;font:400 20px/1 var(--serif);color:var(--ink)}.hmonth .done{color:#fff}.hmonth .off{color:var(--mute)}
+.hlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.hlist li{border-bottom:1px solid var(--line)}.hlist button{display:grid;justify-content:stretch;box-sizing:border-box;grid-template-columns:92px minmax(0,1fr) 92px;gap:12px;width:100%;border:0;border-radius:0;background:none;padding:0;text-align:left;font-weight:400}.hlist b{font-weight:500;text-align:right;font-size:14px}.hlist .bar{height:8px}
+.hempty{text-align:center;margin:28px auto;font:italic 400 24px/1.25 var(--serif)}.hnote{text-align:center;margin:12px auto 0}.aside.habitset{margin:6px auto 36px}
+@media(max-width:350px){#sections button{font-size:12px}}
 /* food */
 .between{justify-content:space-between}
 .sums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sums b{display:block;font:400 30px/1 var(--serif)}.sums small{font-size:13px;color:var(--mute);line-height:1.3;display:block}
@@ -191,7 +200,8 @@ dialog[open],dialog form{display:grid;grid-template-columns:minmax(0,1fr);gap:16
 #foot{padding-top:20px;padding-bottom:32px;display:grid;gap:12px;color:var(--ink);font-size:15px}#foot:empty{display:none}
 /* journal */
 #app,#signinScreen{display:none}
-#loadingScreen,#signinScreen{align-items:center;justify-content:center;min-height:100vh;padding:24px}#loadingScreen{display:flex}
+#loadingScreen,#signinScreen{align-items:center;justify-content:center;min-height:100vh;padding:24px}#loadingScreen{display:flex;flex-direction:column;gap:22px;text-align:center}#loadingSlow{max-width:320px}#loadingSlow p{margin:0 0 16px}
+#homeIcon{background:var(--card);border-radius:16px;padding:18px 20px;text-align:left}#homeIcon p{margin:0 0 10px}#homeIcon ol{margin:0;padding-left:20px;display:grid;gap:10px}
 .spinner{width:36px;height:36px;border:1px solid var(--hair);border-top-color:#fff;border-radius:50%;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .signin-card{text-align:center;max-width:420px;width:100%;display:flex;flex-direction:column;align-items:center;gap:22px}
 .signin-title{color:#fff;font:400 clamp(64px,17vw,92px)/.9 var(--serif);letter-spacing:-.02em}.signin-title em{display:block}
@@ -208,7 +218,7 @@ dialog[open],dialog form{display:grid;grid-template-columns:minmax(0,1fr);gap:16
 .prompt-text{font:italic 400 28px/1.12 var(--serif);margin:2px 0 10px}
 .prompt-card textarea{min-height:96px;border:0;background:none;padding:0;font:17px/1.75 Georgia,serif;outline:0}
 .bullets{list-style:none;margin:0;padding:0;display:grid;gap:4px}.bullets li{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;border-bottom:1px solid var(--line)}.bullets li::before{content:"•";font:22px/44px Georgia,serif;color:var(--accent)}.prompt-card .bullets textarea{min-height:44px;height:44px;padding:8px 0 6px;resize:none;overflow:hidden}
-#card-rel .chips{margin:4px 0 10px}.tag-x{border:0;background:none;min-height:34px;padding:4px;font-size:13px}#card-rel textarea:disabled,#card-well textarea:disabled{opacity:.6}
+#card-rel .chips{margin:4px 0 10px}.relpart+.relpart{margin-top:14px}.relpart label{display:block;font-size:14px;color:var(--mute)}.prompt-card .relpart textarea{min-height:72px}.tag-x{border:0;background:none;min-height:34px;padding:4px;font-size:13px}#card-rel textarea:disabled,#card-well textarea:disabled{opacity:.6}
 .tags-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);margin-top:10px;padding-top:8px;min-height:44px}
 .tag-chip{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--hair);border-radius:50%/50%;padding:3px 14px;font-size:14px}.tag-remove{cursor:pointer;padding:8px 4px}
 .tag-input-wrap{display:flex;align-items:center;gap:6px;color:var(--mute)}
@@ -239,7 +249,9 @@ dialog[open],dialog form{display:grid;grid-template-columns:minmax(0,1fr);gap:16
 <!-- Loading -->
 <div id="loadingScreen">
   <div class="spinner"></div>
+  <div id="loadingSlow" role="status" hidden><p>This is taking longer than it should. Check your connection, then try again.</p><button type="button" onclick="location.reload()">Try again</button></div>
 </div>
+<script>setTimeout(() => { document.getElementById('loadingSlow').hidden = false; }, 12000);</script>
 
 <!-- Sign-in -->
 <div id="signinScreen">
@@ -248,7 +260,8 @@ dialog[open],dialog form{display:grid;grid-template-columns:minmax(0,1fr);gap:16
     <div class="signin-title">2027 <em>goals</em></div>
     <i class="hair"></i>
     <p class="signin-tagline">A quiet place to reflect on<br>the blessings of each day.</p>
-    <button class="google-btn" onclick="signIn()">
+    <div id="homeIcon" hidden><p>Google can’t finish signing in from this icon. Two steps fix it:</p><ol><li>Open <strong id="homeAddress"></strong> in Safari and sign in there.</li><li>Delete this icon. In Safari, tap Share, then Add to Home Screen, and turn off Open as Web App if you see it.</li></ol></div>
+    <button class="google-btn" id="googleBtn" onclick="signIn()">
       <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
         <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
         <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
@@ -266,12 +279,13 @@ dialog[open],dialog form{display:grid;grid-template-columns:minmax(0,1fr);gap:16
   <i class="hair"></i>
   <strong id="mark"><em>Today</em></strong>
   <i class="hair"></i>
-  <nav id="sections" aria-label="Sections"><button type="button" data-act="section" data-v="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5l1.6 1.6L9.4 5M5 13.5l1.6 1.6 2.8-3.1M12.5 7H19M12.5 14H19M5 20h14"/></svg><span>Today</span></button><button type="button" data-act="section" data-v="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7"/></svg><span>Calendar</span></button><button type="button" data-act="section" data-v="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.3 3.5 4.5v13.7c3.5-.2 6.5.3 8.5 2 2-1.7 5-2.2 8.5-2V4.5C17 4.3 14 4.8 12 6.5zM12 6.5v13.7"/></svg><span>Journal</span></button><button type="button" data-act="section" data-v="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5.5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-2 0-3-2-3-5.2S15.5 3 17 3z"/></svg><span>Food</span></button><button type="button" data-act="section" data-v="exercise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7v10M4 9.5v5M17 7v10M20 9.5v5M7 12h10"/></svg><span>Exercise</span></button></nav>
+  <nav id="sections" aria-label="Sections"><button type="button" data-act="section" data-v="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5l1.6 1.6L9.4 5M5 13.5l1.6 1.6 2.8-3.1M12.5 7H19M12.5 14H19M5 20h14"/></svg><span>Today</span></button><button type="button" data-act="section" data-v="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7"/></svg><span>Calendar</span></button><button type="button" data-act="section" data-v="habits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/></svg><span>Habits</span></button><button type="button" data-act="section" data-v="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.3 3.5 4.5v13.7c3.5-.2 6.5.3 8.5 2 2-1.7 5-2.2 8.5-2V4.5C17 4.3 14 4.8 12 6.5zM12 6.5v13.7"/></svg><span>Journal</span></button><button type="button" data-act="section" data-v="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5.5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-2 0-3-2-3-5.2S15.5 3 17 3z"/></svg><span>Food</span></button><button type="button" data-act="section" data-v="exercise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7v10M4 9.5v5M17 7v10M20 9.5v5M7 12h10"/></svg><span>Exercise</span></button></nav>
   <button class="signout-btn" onclick="signOut()">Sign out</button>
 </header>
 
 <section id="sec-today"><div class="container" id="today-list"></div></section>
 <section id="sec-calendar" hidden><div class="container wide" id="calendar-view"></div></section>
+<section id="sec-habits" hidden><div class="container" id="habits-view"></div></section>
   <section id="sec-journal" hidden><div class="container">
 
     <div class="tabs">
@@ -331,10 +345,9 @@ dialog[open],dialog form{display:grid;grid-template-columns:minmax(0,1fr);gap:16
       <div class="prompt-card" id="card-rel" hidden>
         <div class="prompt-num"></div>
         <div class="prompt-text">Relationships</div>
-        <div class="chips" role="group" aria-label="Which day"><button type="button" class="pill" id="rel-today" data-act="relDay" data-v="today">Today</button><button type="button" class="pill" id="rel-tomorrow" data-act="relDay" data-v="tomorrow">Tomorrow</button></div>
-        <textarea id="ev-rel" aria-describedby="rel-hint"></textarea>
-        <p class="quiet" id="rel-hint"></p>
-        <div class="tags-row" id="evtags-rel"></div>
+        <div class="chips" role="group" aria-label="Write about"><button type="button" class="pill" id="rel-today" data-act="relDay" data-v="today">Today</button><button type="button" class="pill" id="rel-tomorrow" data-act="relDay" data-v="tomorrow">Tomorrow</button></div>
+        <div class="relpart" id="relpart-today"><label for="ev-rel-today">Today</label><textarea id="ev-rel-today" data-ev="today" placeholder="Anything to remember, if you like…"></textarea><div class="tags-row" id="evtags-today"></div></div>
+        <div class="relpart" id="relpart-tomorrow"><label for="ev-rel-tomorrow">Tomorrow</label><textarea id="ev-rel-tomorrow" data-ev="tomorrow" aria-describedby="rel-hint" placeholder="What would you like to do?"></textarea><p class="quiet" id="rel-hint"></p><div class="tags-row" id="evtags-tomorrow"></div></div>
       </div>
 
       <div class="prompt-card">
@@ -855,7 +868,7 @@ Goals.evening = (() => {
     },
     ticks(t) { if (!t || !D.valid(t.date)) return null; const done = {}; for (const [k, v] of Object.entries(t.done || {})) if (/^[\w-]{1,60}$/.test(k) && v) done[k] = str(v); const amounts = {}; for (const [k, v] of Object.entries(t.amounts || {})) if (/^[\w-]{1,60}$/.test(k) && Number(v) > 0 && Number(v) <= 1440) amounts[k] = Number(v); return { date: t.date, done, amounts }; },
   };
-  let app, date = null, old = false, mode = 'today', draft = null, dirty = false, timer;
+  let app, date = null, old = false, shown = new Set(['today']), draft = null, dirty = false, timer;
   const saved = d => (app && app.data.notes[d]) || norm.notes({ date: d });
   const textOf = (n, p) => p === 'well' ? n.well.map(x => x.trim()).filter(Boolean).map(x => '• ' + x).join('\n') : n[p].trim();
   const full = n => PARTS.some(p => textOf(n, p) || n.tags[p].length);
@@ -867,6 +880,8 @@ Goals.evening = (() => {
     $('card-lack').hidden = !old; for (const id of ['well', 'improve', 'rel']) $('card-' + id).hidden = !fresh;
     document.querySelectorAll('.prompt-card:not([hidden]) .prompt-num').forEach((e, i) => { e.textContent = 'Prompt ' + (i + 1); });
   }
+  // Today and Tomorrow under Relationships each have their own box. Either or both can be open, and one with something in it stays open.
+  const filled = m => !!(draft[m].trim() || draft.tags[m].length), open1 = m => shown.has(m) || filled(m);
   const put = (el, v) => { if (el.value !== v) el.value = v; };
   function grow(el) { el.style.height = 'auto'; if (el.scrollHeight) el.style.height = el.scrollHeight + 'px'; }
   function tagRow(id, part) {
@@ -879,11 +894,10 @@ Goals.evening = (() => {
   function draw() {
     if (!date) return; layout();
     const open = app.ready(), next = D.add(date, 1);
-    draft.well.forEach((v, i) => { put($('well-' + i), v); grow($('well-' + i)); }); put($('ev-improve'), draft.improve); put($('ev-rel'), draft[mode]);
-    for (const m of ['today', 'tomorrow']) { const b = $('rel-' + m); b.classList.toggle('on', m === mode); b.setAttribute('aria-pressed', m === mode); }
-    $('ev-rel').placeholder = mode === 'today' ? 'Anything to remember, if you like…' : 'What would you like to do?'; $('ev-rel').setAttribute('aria-label', mode === 'today' ? 'Relationships today' : 'Relationships tomorrow');
-    $('rel-hint').textContent = mode === 'today' ? '' : `Shows on your to-do list for ${D.long(next)}.`; $('rel-hint').hidden = mode === 'today';
-    tagRow('well', 'well'); tagRow('improve', 'improve'); tagRow('rel', mode);
+    draft.well.forEach((v, i) => { put($('well-' + i), v); grow($('well-' + i)); }); put($('ev-improve'), draft.improve);
+    for (const m of ['today', 'tomorrow']) { const b = $('rel-' + m), up = open1(m); put($('ev-rel-' + m), draft[m]); b.classList.toggle('on', up); b.setAttribute('aria-pressed', up); $('relpart-' + m).hidden = !up; tagRow(m, m); }
+    $('rel-hint').textContent = `Shows on your to-do list for ${D.long(next)}.`;
+    tagRow('well', 'well'); tagRow('improve', 'improve');
     for (const el of document.querySelectorAll('#card-well textarea, #card-improve textarea, #card-rel textarea, #card-well input, #card-improve input, #card-rel input')) el.disabled = !open;
   }
   function touch() { dirty = true; setStatus('saving', 'Saving…'); clearTimeout(timer); timer = setTimeout(flush, 700); }
@@ -899,16 +913,19 @@ Goals.evening = (() => {
       app = a;
       document.addEventListener('input', e => {
         const t = e.target; if (!draft) return;
-        if (t.dataset.ev === 'well') { draft.well[+t.dataset.n] = t.value; grow(t); touch(); } else if (t.dataset.ev) { draft[t.dataset.ev] = t.value; touch(); } else if (t.id === 'ev-rel') { draft[mode] = t.value; touch(); }
+        if (t.dataset.ev === 'well') { draft.well[+t.dataset.n] = t.value; grow(t); touch(); } else if (t.dataset.ev) { draft[t.dataset.ev] = t.value; shown.add(t.dataset.ev); touch(); }
       });
       document.addEventListener('keydown', e => { const t = e.target; if (e.key === 'Enter' && t.dataset && t.dataset.ev === 'well') { e.preventDefault(); const n = $('well-' + (+t.dataset.n + 1)); if (n) n.focus(); } });
       document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
     },
     // The journal calls this each time it opens a day. older: the entry has words or people under "What lack I yet?"
-    open(d, older) { if (d !== date) mode = 'today'; date = d; old = older; draft = norm.notes(saved(d)); dirty = false; draw(); },
+    open(d, older) { const other = d !== date; date = d; old = older; draft = norm.notes(saved(d)); if (other) { shown = new Set(['today', 'tomorrow'].filter(filled)); if (!shown.size) shown.add('today'); } dirty = false; draw(); },
     sync() { if (!date) return; if (!dirty) draft = norm.notes(saved(date)); draw(); },
     clear() { clearTimeout(timer); dirty = false; if (date) { draft = norm.notes({ date }); draw(); } },
-    day(m) { mode = m; draw(); },
+    toggle(m) { if (!open1(m)) shown.add(m); else if (!filled(m)) shown.delete(m); draw(); return open1(m); },
+    reveal(m) { shown.add(m); draw(); },
+    // Whether Relationships was filled out that night, for either day.
+    related: d => { const n = saved(d); return !!(n.today.trim() || n.tomorrow.trim() || n.tags.today.length || n.tags.tomorrow.length); },
     // For Past Entries, People and Export.
     parts(d) { const n = saved(d); return PARTS.map(p => ({ label: LABEL[p], text: textOf(n, p), tags: n.tags[p] })); },
     dates: () => Object.values(app.data.notes).filter(full).map(n => n.date),
@@ -1316,6 +1333,113 @@ Goals.gcal = (() => {
 })();
 </script>
 <script>
+// The habit tracker: how often each thing that repeats got done, by month and by year.
+// Nothing is kept twice. Every number is worked out from what's already saved when something is checked off, written or logged,
+// so days from before this page existed count too, and changing what's tracked never loses anything.
+//   habits: {prefs: {id, on: {habit: true|false}}}      only which ones to show
+// A day counts only if there was something to do: a rest day or a day with no meals planned is left out, and so is today until it's done.
+// To add a habit, give it a line in all() with day(date) returning [how many done, how many there were].
+Goals.habits = (() => {
+  const D = Goals.dates, P = Goals.plan, F = Goals.foodRules, E = Goals.evening;
+  let app, demo = null; // demo: {today, day(habit, date, [done, all])} made-up answers, for the preview only
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const btn = (act, v, label, cls = '', extra = '') => `<button type="button" class="${cls}" data-act="${act}" data-v="${esc(v)}" ${extra}>${label}</button>`;
+  const norm = { habits: h => !h || h.id !== 'prefs' ? null : { id: 'prefs', on: Object.fromEntries(Object.entries(h.on || {}).filter(([k, v]) => /^[\w-]{1,60}$/.test(k) && typeof v === 'boolean')) } };
+  const ui = () => app.ui.habits, now = () => ui().demo && demo ? demo.today : app.today;
+
+  /* What's tracked */
+  const memo = new WeakMap();
+  function began() { // the first day anything was checked off, logged or written here
+    const d = app.data; let m = memo.get(d); if (m) return m;
+    const all = [...Object.values(d.log).filter(l => Object.keys(l.done).length), ...Object.values(d.ticks), ...Object.values(d.meals).filter(x => x.totals.meals), ...Object.values(d.notes)].map(x => x.date).sort();
+    memo.set(d, m = all[0] || app.today); return m;
+  }
+  const due = (date, cal) => { const l = Goals.today.items(date).filter(i => i.cal === cal); return [l.filter(i => i.done).length, l.length]; };
+  function all() {
+    const from = began(), words = Goals.today.firstEntry(), day = (start, f) => date => date < start ? [0, 0] : [f(date) ? 1 : 0, 1];
+    return [
+      { id: 'workouts', name: 'Workouts', unit: 'workouts', on: true, day: date => { const d = P.day(app.data, date, app.today); return [d.doneCount, d.ids.length]; } },
+      ...Object.values(app.data.trackers).sort((a, b) => a.id < b.id ? -1 : 1).map(t => ({ id: 'track-' + t.id, name: t.name, unit: 'days', on: true, day: day(t.from > from ? t.from : from, x => Goals.trackers.amount(x, t.id) > 0), amount: x => Goals.trackers.amount(x, t.id), of: t.unit })),
+      { id: 'meals', name: 'Meals', unit: 'planned meals', on: true, day: date => { const d = F.saved(app.data, date); return [d.items.filter(i => d.eaten[i.id]).length, d.items.length]; } },
+      { id: 'relationships', name: 'Relationships', unit: 'nights', on: true, day: day(from, E.related) },
+      { id: 'journal', name: 'Evening journal', unit: 'nights', on: true, day: day(words && words < from ? words : from, Goals.today.written) },
+      ...[['shopping', 'Shopping'], ['prep', 'Night-before prep'], ['reminders', 'Reminders'], ['birthdays', 'Birthdays']].map(([id, name]) => ({ id, name, unit: 'to-dos', on: false, day: date => due(date, id) })),
+    ];
+  }
+  const on = h => { const p = (app.data.habits.prefs || { on: {} }).on[h.id]; return p === undefined ? h.on : p; };
+  // [done, all] for a day, or null if the day doesn't count.
+  function got(h, date) {
+    const t = now(); if (date > t) return null; let [n, m] = h.day(date);
+    if (ui().demo && demo) [n, m] = demo.day(h.id, date, [n, m]); else if (date === t) m = n;
+    return m ? [n, m] : null;
+  }
+  function tally(h, days) { let n = 0, m = 0, sum = 0; for (const d of days) { const g = got(h, d); if (g) { n += g[0]; m += g[1]; } if (h.amount && !(ui().demo && demo)) sum += d <= now() ? h.amount(d) : 0; } return { n, m, sum }; }
+  const share = t => !t.m ? 0 : t.n === t.m ? 100 : Math.floor(t.n / t.m * 100);
+  const range = (from, to) => Array.from({ length: D.diff(from, to) + 1 }, (_, i) => D.add(from, i));
+  const monthEnd = m => D.add(D.add(m + '-01', 32).slice(0, 8) + '01', -1), monthDays = m => range(m + '-01', monthEnd(m));
+  const months = y => Array.from({ length: 12 }, (_, i) => `${y}-${String(i + 1).padStart(2, '0')}`);
+  const level = g => !g ? 'off' : g[0] === g[1] ? 'done' : g[0] ? 'part' : 'not';
+  const say = (h, date) => { const g = got(h, date); return `${D.short(date)}: ${date > now() ? 'still to come' : !g ? 'nothing to count' : g[1] === 1 ? (g[0] ? 'done' : 'not done') : `${g[0]} of ${g[1]}`}`; };
+  const cell = (h, date) => `<i class="${level(got(h, date))}" title="${say(h, date)}"></i>`;
+
+  /* The page */
+  function card(h, days, view) {
+    const t = tally(h, days), y = ui().at.slice(0, 4), mins = t.sum ? `, ${Math.round(t.sum).toLocaleString('en-US')} ${esc(h.of)} in all` : '';
+    const chart = view === 'month' ? `<span class="hstrip" aria-hidden="true">${days.map(d => cell(h, d)).join('')}</span><span class="hends" aria-hidden="true"><small>1</small><small>${days.length}</small></span>`
+      : `<span class="hyear" aria-hidden="true">${months(y).map(m => { const x = tally(h, monthDays(m)); return `<span title="${D.fmt(m + '-01', { month: 'long' })}: ${x.m ? `${x.n} of ${x.m}` : 'nothing to count'}"><i style="height:${x.m ? Math.max(share(x), 3) : 0}%"></i></span>`; }).join('')}</span><span class="hletters" aria-hidden="true">${months(y).map(m => `<small>${D.fmt(m + '-01', { month: 'narrow' })}</small>`).join('')}</span>`;
+    return `<button type="button" class="habit" data-act="habit" data-v="${h.id}"><span class="htop"><strong>${esc(h.name)}</strong><b>${share(t)}%</b></span><small>${t.n.toLocaleString('en-US')} of ${t.m.toLocaleString('en-US')} ${h.unit}${mins}</small>${chart}</button>`;
+  }
+  const KEY = `<p class="hkey"><span><i class="done"></i>Done</span><span><i class="part"></i>Some of it</span><span><i class="not"></i>Not done</span><span><i class="off"></i>Doesn’t count</span></p>`;
+  function view() {
+    const { view: v, at } = ui(), y = at.slice(0, 4), m = at.slice(0, 7), t = now(), year = v === 'year', days = year ? range(y + '-01-01', y + '-12-31') : monthDays(m);
+    const go = n => year ? `${+y + n}-01-01` : n > 0 ? D.add(monthEnd(m), 1) : D.add(m + '-01', -1).slice(0, 8) + '01', next = go(1) > t, list = all().filter(on).filter(h => tally(h, days).m);
+    return `<div class="calhead"><div class="calnav">${btn('habitGo', go(-1), '‹', 'arrow', `aria-label="${year ? 'Year' : 'Month'} before"`)}<h1>${year ? y : `${D.fmt(at, { month: 'long' })} <em>${y}</em>`}</h1>${btn('habitGo', go(1), '›', 'arrow', `aria-label="${year ? 'Year' : 'Month'} after" ${next ? 'disabled' : ''}`)}</div>
+        <div class="switch" role="group" aria-label="Show">${btn('habitView', 'month', 'Month', year ? '' : 'on', `aria-pressed="${!year}"`)}${btn('habitView', 'year', 'Year', year ? 'on' : '', `aria-pressed="${year}"`)}</div></div>
+      ${demo ? `<p class="nudge">${ui().demo ? `These are made-up numbers for a finished year. ${btn('habitDemo', '', 'Back to yours', 'link')}` : `Want to see what the end of the year looks like? ${btn('habitDemo', '1', 'Show a made-up 2027', 'link')}`}</p>` : ''}
+      ${list.length ? `<div class="habits">${list.map(h => card(h, days, v)).join('')}</div>${year ? '' : KEY}` : `<p class="hempty">Nothing to look back on here yet. What you check off on Today shows up on this page.</p>`}
+      <p class="quiet hnote">Days with nothing planned don’t count against you, and today only counts once it’s done.${Goals.today.missing() ? ' Some older journal nights couldn’t be loaded.' : ''}</p>
+      <p class="aside habitset">${btn('habitPick', '', 'Choose what to track', 'link')}</p>`;
+  }
+
+  const sheets = {
+    habit(s) {
+      const h = all().find(x => x.id === s.id); if (!h) return ''; const y = s.year, t = tally(h, range(y + '-01-01', y + '-12-31')), rows = months(y).map(m => [m, tally(h, monthDays(m))]), real = !(ui().demo && demo);
+      const head = `<div class="sheethead"><h2 id="sheet-title">${esc(h.name)}</h2>${btn('close', '', 'Close', 'link')}</div>`;
+      if (s.month) {
+        const m = s.month, x = tally(h, monthDays(m)), end = D.add(monthEnd(m), 1);
+        return `${head}<div class="row between">${btn('habitMonth', D.add(m + '-01', -1).slice(0, 7), '‹ ' + D.fmt(D.add(m + '-01', -1), { month: 'long' }), 'link')}${end > now() ? '' : btn('habitMonth', end.slice(0, 7), D.fmt(end, { month: 'long' }) + ' ›', 'link')}</div>
+          <p>${D.fmt(m + '-01', { month: 'long', year: 'numeric' })}: ${x.m ? `${x.n} of ${x.m} ${h.unit}, ${share(x)}%.` : 'nothing to count.'}</p>
+          <div class="hmonth"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b>${monthDays(m).map((d, i) => { const at = i ? '' : `style="grid-column:${D.dow(d) + 1}"`, c = level(got(h, d)); return real && d <= now() ? `<button type="button" class="${c}" ${at} data-act="calDayOpen" data-v="${d}" aria-label="${say(h, d)}">${+d.slice(8)}</button>` : `<span class="${c}" ${at}>${+d.slice(8)}</span>`; }).join('')}</div>${KEY}
+          ${real ? '<p class="quiet">Tap a day to open it, if you forgot to check something off.</p>' : ''}<div class="row">${btn('habitMonth', '', `All of ${y}`)}</div>`;
+      }
+      const best = rows.filter(r => r[1].m).sort((a, b) => share(b[1]) - share(a[1]) || b[1].n - a[1].n);
+      return `${head}<p>${t.m ? `${t.n.toLocaleString('en-US')} of ${t.m.toLocaleString('en-US')} ${h.unit} in ${y}, ${share(t)}%.` : `Nothing to count in ${y}.`}${t.sum ? ` ${Math.round(t.sum).toLocaleString('en-US')} ${esc(h.of)} in all.` : ''}${best.length > 1 ? ` Your fullest month was ${D.fmt(best[0][0] + '-01', { month: 'long' })}.` : ''}</p>
+        <div class="hgrid" aria-hidden="true">${rows.map(([m]) => `<b>${D.fmt(m + '-01', { month: 'narrow' })}</b>${monthDays(m).map(d => cell(h, d)).join('')}${'<u></u>'.repeat(31 - monthDays(m).length)}`).join('')}</div>${KEY}
+        <ul class="hlist">${rows.filter(r => r[1].m).map(([m, x]) => `<li>${btn('habitMonth', m, `<span>${D.fmt(m + '-01', { month: 'long' })}</span><span class="bar"><i style="width:${share(x)}%"></i></span><b>${x.n} of ${x.m}</b>`)}</li>`).join('')}</ul>`;
+    },
+    habitPick() {
+      return `<div class="sheethead"><h2 id="sheet-title">What to track</h2>${btn('close', '', 'Close', 'link')}</div><p class="quiet">Turning one off only hides it here. Your history stays, and it’s still on your to-do list.</p>
+        <ul class="kinds">${all().map(h => `<li><label class="radio"><input type="checkbox" id="hb-${h.id}" data-habit="${h.id}" ${on(h) ? 'checked' : ''}> ${esc(h.name)}</label></li>`).join('')}</ul>
+        <p class="quiet">Relationships counts on nights you fill it out in your journal, for today, tomorrow or both. Meals counts the ones you planned and checked off.</p>`;
+    },
+  };
+  return {
+    norm, view, sheets, all, on, got, tally, share,
+    start: today => ({ view: 'month', at: today, demo: false }),
+    init(a) { app = a; }, sample(d) { demo = d; },
+    change(d, t) { const p = app.data.habits.prefs || { on: {} }; return app.put('habits', 'prefs', { id: 'prefs', on: { ...p.on, [d.habit]: t.checked } }).then(() => app.renderSheet()); },
+    actions: {
+      habitView(v) { ui().view = v; app.render(); }, habitGo(v) { ui().at = v; app.render(); },
+      habit(id) { const s = { kind: 'habit', id, year: ui().at.slice(0, 4), month: ui().view === 'month' ? ui().at.slice(0, 7) : '' }; app.openSheet(s); },
+      habitMonth(v) { const s = app.ui.sheet; s.month = v; if (v) s.year = v.slice(0, 4); app.renderSheet(); },
+      habitPick() { app.openSheet({ kind: 'habitPick' }); },
+      calDayOpen(v) { app.openSheet({ kind: 'day', date: v }); },
+      habitDemo(v) { ui().demo = !!v; Object.assign(ui(), v ? { view: 'year', at: demo.today } : { at: app.today }); app.render(); },
+    },
+  };
+})();
+</script>
+<script>
 // Where data is kept. The rest of the app only uses:
 //   store.start(onData, onTrouble)   onData({workouts, plans, log, recipes, meals, ...}) now and after every change
 //   store.put(collection, id, item)  store.remove(collection, id)    both return a promise
@@ -1324,10 +1448,10 @@ Goals.gcal = (() => {
 // The live app uses account(). The preview on claude.ai uses claudePage(), or browser() if that isn't available.
 Goals.store = (() => {
   // Each collection, and the section it is saved under: goals/{uid}/{section}/{collection}/{id}
-  const SECTION = { workouts: 'exercise', plans: 'exercise', log: 'exercise', recipes: 'food', meals: 'food', shop: 'food', foods: 'food', settings: 'food', notes: 'journal', ticks: 'today', reminders: 'today', trackers: 'today', birthdays: 'today', leftout: 'today', gcal: 'calendar' };
+  const SECTION = { workouts: 'exercise', plans: 'exercise', log: 'exercise', recipes: 'food', meals: 'food', shop: 'food', foods: 'food', settings: 'food', notes: 'journal', ticks: 'today', reminders: 'today', trackers: 'today', birthdays: 'today', leftout: 'today', habits: 'today', gcal: 'calendar' };
   const STAY = ['keys', 'link', 'sent']; // never in a backup, and a restore leaves them alone
   const COLS = Object.keys(SECTION), KEY = { log: 'date', ...Goals.foodRules.keyOf, ...Goals.evening.keyOf };
-  const norm = { ...Goals.plan.norm, ...Goals.foodRules.norm, ...Goals.evening.norm, ...Goals.reminders.norm, ...Goals.trackers.norm, ...Goals.birthdays.norm, ...Goals.gcal.norm };
+  const norm = { ...Goals.plan.norm, ...Goals.foodRules.norm, ...Goals.evening.norm, ...Goals.reminders.norm, ...Goals.trackers.norm, ...Goals.birthdays.norm, ...Goals.gcal.norm, ...Goals.habits.norm };
   const empty = () => Object.fromEntries(COLS.map(c => [c, {}]));
   function clean(raw) {
     const out = empty();
@@ -2424,7 +2548,7 @@ Goals.food = (() => {
 //   move: 'workout' or 'meal' if it can go to another day, with id
 Goals.today = (() => {
   const D = Goals.dates, P = Goals.plan, F = Goals.foodRules;
-  let app, journal = {}, asked = new Set(); // journal = {date: true once something is written}
+  let app, journal = {}, asked = false, unsure = false; // journal = {date: true once something is written}
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const SLOT = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack' };
   const isNow = d => d === app.today, passed = d => d <= app.today; // a day that has come can be ticked
@@ -2513,12 +2637,17 @@ Goals.today = (() => {
   return {
     init(a) { app = a; }, view, items, rows, tally, groceries, written: wrote,
     wrote(date, yes) { if (!!journal[date] === !!yes) return false; journal[date] = !!yes; return true; },
-    // Which days have an older-style entry. Asked for one month at a time, and only the dates are kept.
-    async journalMonth(month) {
-      if (asked.has(month) || !app.ready()) return; asked.add(month); const mine = journal;
-      try { const got = await journalDays(month + '-01', month + '-31'); if (mine !== journal) return; let any = false; for (const d of got) if (!journal[d]) any = journal[d] = true; if (any) app.render(); } catch { asked.delete(month); }
+    // Which nights have an older-style entry. Only the dates are asked for and kept, never the words.
+    async journalDates() {
+      if (asked || !app.ready()) return; asked = true; const mine = journal; let got = [], ok = true;
+      try { got = await journalDates(); } catch { // the short way isn't available, so look at this month and the last
+        ok = false; try { got = await journalDays(D.add(app.today.slice(0, 8) + '01', -1).slice(0, 8) + '01', app.today); } catch { /* the rest of the app doesn't need them */ }
+      }
+      if (mine !== journal) return; unsure = !ok; for (const d of got) if (D.valid(d) && journal[d] === undefined) journal[d] = true; if (got.length || unsure) app.render();
     },
-    clear() { journal = {}; asked = new Set(); },
+    firstEntry: () => [...Object.keys(journal).filter(d => journal[d]), ...Goals.evening.dates()].sort()[0] || '',
+    missing: () => unsure,
+    clear() { journal = {}; asked = unsure = false; },
   };
 })();
 </script>
@@ -2532,12 +2661,10 @@ Goals.calendar = (() => {
   const btn = (act, v, label, cls = '', extra = '') => `<button type="button" class="${cls}" data-act="${act}" data-v="${esc(v)}" ${extra}>${label}</button>`;
   const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
   const ui = () => app.ui.cal, wide = () => typeof matchMedia !== 'function' || matchMedia('(min-width:760px)').matches;
-  const KINDS = { ex: 'Exercise', food: 'Meals', todo: 'To-dos', journal: 'Journal' };
+  const KINDS = { ex: 'Exercise', food: 'Meals', todo: 'To-dos' };
   const LANES = { ex: 'Workout', breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack', todo: 'To do' };
   const kindOf = lane => lane === 'ex' || lane === 'todo' ? lane : 'food';
   const shown = date => T.items(date).filter(i => i.lane && !ui().off[kindOf(i.lane)]);
-  const wrote = date => !ui().off.journal && T.written(date);
-  const PEN = '<svg class="pen" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l.8-3.2L11 2.6l2.4 2.4-7.2 7.2z"/></svg>';
   const nextMonth = d => D.add(d.slice(0, 8) + '01', 32).slice(0, 8) + '01', lastMonth = d => D.add(d.slice(0, 8) + '01', -1).slice(0, 8) + '01';
 
   // One thing on a day. On a phone the whole day opens instead, since these are too small to tap.
@@ -2551,7 +2678,7 @@ Goals.calendar = (() => {
       ${days.map((d, i) => {
         const x = all[i], base = i * 7 + 1, at = (r, p) => `--c:${i + 2};--r:${r};--p:${p}`;
         return `<button type="button" class="wday${d === app.today ? ' now' : ''}${d < app.today ? ' past' : ''}" data-act="calDay" data-v="${d}" data-drop="${d}" style="${at(1, base)}" aria-label="Open ${D.long(d)}"></button>
-          <div class="whead${d === app.today ? ' now' : ''}" style="${at(1, base)}"><span>${D.fmt(d, { weekday: 'short' })}</span><b>${+d.slice(8)}</b>${wrote(d) ? PEN : ''}</div>
+          <div class="whead${d === app.today ? ' now' : ''}" style="${at(1, base)}"><span>${D.fmt(d, { weekday: 'short' })}</span><b>${+d.slice(8)}</b></div>
           ${lanes.map((l, n) => {
             const mine = x.filter(y => y.lane === l);
             return mine.length ? `<div class="wcell" style="${at(n + 2, base + phone[l])}">${mine.map(y => chip(d, y)).join('')}</div>` : '';
@@ -2565,9 +2692,9 @@ Goals.calendar = (() => {
     const cells = Array.from({ length: n }, (_, i) => D.add(start, i));
     return `<div class="monthgrid" role="group" aria-label="${D.fmt(first, { month: 'long', year: 'numeric' })}">${D.DAYS.map(d => `<b class="dow" aria-hidden="true">${d.slice(0, 3)}</b>`).join('')}
       ${cells.map(d => {
-        const x = shown(d).filter(i => ['ex', 'todo', 'dinner'].includes(i.lane) && !i.minor), order = ['ex', 'dinner', 'todo'], list = [...x].sort((a, b) => order.indexOf(a.lane) - order.indexOf(b.lane)), top = list.length > 4 ? list.slice(0, 3) : list, pen = wrote(d);
-        const dots = ['ex', 'food', 'todo'].map(k => { const y = x.filter(i => kindOf(i.lane) === k); return y.length ? `<i class="k-${k}${y.every(i => i.done) ? ' done' : ''}"></i>` : ''; }).join('') + (pen ? '<i class="k-journal done"></i>' : '');
-        return `<div class="mcell${d.slice(0, 7) !== first.slice(0, 7) ? ' out' : ''}${d === app.today ? ' now' : ''}${d === sel ? ' on' : ''}">${btn('calDay', d, `<b>${+d.slice(8)}</b>${pen ? PEN : ''}<span class="dots">${dots}</span>`, 'mday', `data-drop="${d}" ${d === sel ? 'aria-pressed="true"' : ''} aria-label="${D.long(d)}, ${[...list.map(i => i.title + (i.done ? ', done' : '')), pen ? 'journal written' : ''].filter(Boolean).join(', ') || 'nothing planned'}"`)}
+        const x = shown(d).filter(i => ['ex', 'todo', 'dinner'].includes(i.lane) && !i.minor), order = ['ex', 'dinner', 'todo'], list = [...x].sort((a, b) => order.indexOf(a.lane) - order.indexOf(b.lane)), top = list.length > 4 ? list.slice(0, 3) : list;
+        const dots = ['ex', 'food', 'todo'].map(k => { const y = x.filter(i => kindOf(i.lane) === k); return y.length ? `<i class="k-${k}${y.every(i => i.done) ? ' done' : ''}"></i>` : ''; }).join('');
+        return `<div class="mcell${d.slice(0, 7) !== first.slice(0, 7) ? ' out' : ''}${d === app.today ? ' now' : ''}${d === sel ? ' on' : ''}">${btn('calDay', d, `<b>${+d.slice(8)}</b><span class="dots">${dots}</span>`, 'mday', `data-drop="${d}" ${d === sel ? 'aria-pressed="true"' : ''} aria-label="${D.long(d)}, ${[...list.map(i => i.title + (i.done ? ', done' : ''))].filter(Boolean).join(', ') || 'nothing planned'}"`)}
           <div class="mlines">${top.map(i => chip(d, i)).join('')}${list.length > top.length ? `<small>${list.length - top.length} more</small>` : ''}</div></div>`;
       }).join('')}</div>
       <section class="dayinline" aria-live="polite">${panel(sel && cells.includes(sel) ? sel : cells.includes(app.today) ? app.today : first, 'in')}</section>`;
@@ -2577,7 +2704,7 @@ Goals.calendar = (() => {
     const { view: v, at } = ui(), mon = D.monday(at), here = v === 'week' ? mon === D.monday(app.today) : at.slice(0, 7) === app.today.slice(0, 7);
     const days = v === 'week' ? Array.from({ length: 7 }, (_, i) => D.add(mon, i)) : Array.from({ length: D.diff(at.slice(0, 8) + '01', nextMonth(at)) }, (_, i) => D.add(at.slice(0, 8) + '01', i));
     const all = days.flatMap(d => T.items(d)), runs = all.filter(i => i.lane === 'ex').length, dinners = days.filter(d => T.items(d).some(i => i.lane === 'dinner')).length, list = v === 'week' ? T.groceries(mon).count : 0, slot = (P.day(app.data, mon, app.today).slot || P.day(app.data, days[6], app.today).slot);
-    const sum = [runs && plural(runs, 'workout'), dinners && plural(dinners, 'dinner')].filter(Boolean).join(', '), has = { ex: runs, food: all.some(i => i.lane && kindOf(i.lane) === 'food'), todo: all.some(i => i.lane === 'todo'), journal: days.some(T.written) }, kinds = Object.keys(KINDS).filter(k => has[k] || ui().off[k]);
+    const sum = [runs && plural(runs, 'workout'), dinners && plural(dinners, 'dinner')].filter(Boolean).join(', '), has = { ex: runs, food: all.some(i => i.lane && kindOf(i.lane) === 'food'), todo: all.some(i => i.lane === 'todo') }, kinds = Object.keys(KINDS).filter(k => has[k] || ui().off[k]);
     const title = v === 'week' ? `${D.short(mon)} <em>to ${days[6].slice(0, 7) === mon.slice(0, 7) ? +days[6].slice(8) : D.short(days[6])}</em>` : `${D.fmt(at, { month: 'long' })} <em>${at.slice(0, 4)}</em>`;
     return `<div class="calhead"><div class="calnav">${btn('calGo', v === 'week' ? D.add(mon, -7) : lastMonth(at), '‹', 'arrow', `aria-label="${v === 'week' ? 'Week' : 'Month'} before"`)}<h1>${title}</h1>${btn('calGo', v === 'week' ? D.add(mon, 7) : nextMonth(at), '›', 'arrow', `aria-label="${v === 'week' ? 'Week' : 'Month'} after"`)}</div>
         <div class="switch" role="group" aria-label="Show">${btn('calView', 'week', 'Week', v === 'week' ? 'on' : '', `aria-pressed="${v === 'week'}"`)}${btn('calView', 'month', 'Month', v === 'month' ? 'on' : '', `aria-pressed="${v === 'month'}"`)}</div>
@@ -2698,7 +2825,7 @@ Goals.calendar = (() => {
       document.addEventListener('dragend', () => { held = null; clear(); });
     },
     view, sheets, actions, place, start: today => ({ view: 'week', at: today, sel: null, off: {} }),
-    months() { const { view: v, at } = ui(), a = D.monday(v === 'week' ? at : at.slice(0, 8) + '01'), b = v === 'week' ? D.add(a, 6) : D.add(a, 41); return [...new Set([a, at, b].map(d => d.slice(0, 7)))].filter(m => m <= app.today.slice(0, 7)); },
+
   };
 })();
 </script>
@@ -2707,13 +2834,13 @@ Goals.calendar = (() => {
 // Switches between the app's sections, and draws whichever is open.
 // To add a section (food, say): give it a <section id="sec-food">, a button in #sections and a line in MARKS.
 (() => {
-  const MARKS = { today: '<em>Today</em>', calendar: '<em>Calendar</em>', journal: '<em>Journal</em>', exercise: '<em>Exercise</em>', food: '<em>Food</em>' };
-  const sec = Goals.exercise, food = Goals.food, evening = Goals.evening, trackers = Goals.trackers, births = Goals.birthdays, cal = Goals.calendar, gcal = Goals.gcal, $ = id => document.getElementById(id), hot = window.claude && window.claude.hot;
+  const MARKS = { today: '<em>Today</em>', calendar: '<em>Calendar</em>', habits: '<em>Habits</em>', journal: '<em>Journal</em>', exercise: '<em>Exercise</em>', food: '<em>Food</em>' };
+  const sec = Goals.exercise, food = Goals.food, evening = Goals.evening, trackers = Goals.trackers, births = Goals.birthdays, cal = Goals.calendar, gcal = Goals.gcal, habits = Goals.habits, $ = id => document.getElementById(id), hot = window.claude && window.claude.hot;
   let store, ready = false, waiting = false, section = 'today', shownOn = Goals.dates.today();
 
   const app = {
     data: Goals.store.empty(), today: Goals.dates.today(), trouble: '',
-    ui: { tab: 'workouts', cal: cal.start(Goals.dates.today()), week: null, planId: null, round: null, filter: sec.blank(), sheet: null, food: food.start() },
+    ui: { tab: 'workouts', cal: cal.start(Goals.dates.today()), habits: habits.start(Goals.dates.today()), week: null, planId: null, round: null, filter: sec.blank(), sheet: null, food: food.start() },
     async put(c, id, item) { return save(() => store.put(c, id, item)); },
     async remove(c, id) { return save(() => store.remove(c, id)); },
     render, renderSheet, toast,
@@ -2721,7 +2848,7 @@ Goals.calendar = (() => {
     goCalendar(at, view) { Object.assign(app.ui.cal, { at, sel: null, view: view || app.ui.cal.view }); show('calendar'); render(); scrollTo(0, 0); },
     goFood(tab) { app.ui.food.tab = tab; show('food'); render(); scrollTo(0, 0); },
     section: () => section, ready: () => ready, list,
-    act(name, v, el) { const f = [own, sec.actions, food.actions, trackers.actions, births.actions, cal.actions, gcal.actions].map(x => x[name]).find(Boolean); if (f) f(v, el); },
+    act(name, v, el) { const f = [own, sec.actions, food.actions, trackers.actions, births.actions, cal.actions, gcal.actions, habits.actions].map(x => x[name]).find(Boolean); if (f) f(v, el); },
     // The journal calls this after loading or saving a day's entry.
     wrote(date, yes) { if (Goals.today.wrote(date, yes)) render(); },
     // A sheet opened from a day goes back to that day when it closes.
@@ -2751,12 +2878,13 @@ Goals.calendar = (() => {
     const ft = app.ui.food.tab;
     $('food-tabs').innerHTML = food.tabs.map(([id, l]) => `<button type="button" data-act="foodTab" data-v="${id}" ${id === ft ? 'aria-current="page"' : ''}>${l}</button>`).join('');
     draw($('food-view'), food.views[ft]());
-    if (section === 'calendar') { draw($('calendar-view'), cal.view()); cal.months().forEach(Goals.today.journalMonth); }
+    if (section === 'calendar') { draw($('calendar-view'), cal.view()); Goals.today.journalDates(); }
+    if (section === 'habits') { draw($('habits-view'), habits.view()); Goals.today.journalDates(); }
     $('foot').innerHTML = `<p>${store.where}</p><div class="row"><button type="button" data-act="backup" data-v="">Back up</button><label class="file">Restore<input type="file" id="re-foot" data-file="backup" accept=".json,application/json"></label></div>`;
   }
   function renderSheet() {
     const s = app.ui.sheet, box = $('sheet'); if (!s || trackers.busy()) return; box.dataset.kind = s.kind;
-    draw(box, (sec.sheets[s.kind] || food.sheets[s.kind] || trackers.sheets[s.kind] || births.sheets[s.kind] || cal.sheets[s.kind] || gcal.sheets[s.kind])(s));
+    draw(box, (sec.sheets[s.kind] || food.sheets[s.kind] || trackers.sheets[s.kind] || births.sheets[s.kind] || cal.sheets[s.kind] || gcal.sheets[s.kind] || habits.sheets[s.kind])(s));
     const x = s.back && box.querySelector('.sheethead [data-act=close]'); if (x) x.textContent = `Back to ${s.back === app.today ? 'today' : Goals.dates.fmt(s.back, { weekday: 'long' })}`;
   }
   let timer;
@@ -2765,12 +2893,12 @@ Goals.calendar = (() => {
   }
 
   const own = {
-    section(v) { if (v === 'calendar' && section === 'calendar') Object.assign(app.ui.cal, { at: app.today, sel: null }); show(v); if (v === 'calendar') render(); scrollTo(0, 0); }, // tapping Calendar again comes back to now
+    section(v) { if (v === 'calendar' && section === 'calendar') Object.assign(app.ui.cal, { at: app.today, sel: null }); if (v === 'habits' && section === 'habits') app.ui.habits.at = app.today; show(v); if (v === 'calendar' || v === 'habits') render(); scrollTo(0, 0); }, // tapping Calendar again comes back to now
     tab(v) { app.go(v); },
     workoutDay(v) { app.openSheet({ kind: 'workoutDay', date: v.slice(0, 10), id: v.slice(11) }); },
     async journalDay(v) { show('journal'); switchTab('journal', document.querySelector('.tab')); scrollTo(0, 0); await openDay(v); },
-    async relOpen(v) { show('journal'); switchTab('journal', document.querySelector('.tab')); await openDay(v); evening.day('tomorrow'); const c = $('card-rel'); if (c.scrollIntoView) c.scrollIntoView({ block: 'center' }); },
-    relDay(v) { evening.day(v); $('ev-rel').focus(); },
+    async relOpen(v) { show('journal'); switchTab('journal', document.querySelector('.tab')); await openDay(v); evening.reveal('tomorrow'); const c = $('card-rel'); if (c.scrollIntoView) c.scrollIntoView({ block: 'center' }); },
+    relDay(v) { if (evening.toggle(v)) $('ev-rel-' + v).focus(); },
     close() { app.closeSheet(); },
     async backup() {
       const text = JSON.stringify({ app: 'goals2027', version: 2, savedAt: new Date().toISOString(), ...Goals.store.everything(app.data) }, null, 1);
@@ -2796,6 +2924,7 @@ Goals.calendar = (() => {
     if (d.track) trackers.change(t);
     if (d.bday) births.change(t);
     if (d.gkind || d.gtime) gcal.change(d, t);
+    if (d.habit) habits.change(d, t);
     if (d.mark) evening.tick(d.date, d.mark, t.checked);
     if (d.note) sec.note(d.note, d.date, t.value);
     if (d.filter === 'max') { sec.curFilter().max = +t.value; sec.refilter(); }
@@ -2816,7 +2945,7 @@ Goals.calendar = (() => {
   }
   addEventListener('hashchange', route);
   // A new day starts while the app is open.
-  const wake = () => { const t = Goals.dates.today(); if (t !== app.today) { const c = app.ui.cal; if (c.at === app.today) c.at = t; app.today = t; app.ui.food.week = app.ui.food.ate = null; render(); } };
+  const wake = () => { const t = Goals.dates.today(); if (t !== app.today) { const c = app.ui.cal; if (c.at === app.today) c.at = t; if (app.ui.habits.at === app.today) app.ui.habits.at = t; app.today = t; app.ui.food.week = app.ui.food.ate = null; render(); } };
   // Coming back to it in the morning opens Today, wherever it was left the night before.
   document.addEventListener('visibilitychange', () => {
     wake();
@@ -2829,7 +2958,7 @@ Goals.calendar = (() => {
     lost: 'Your saved plan can’t be opened here. Reload the page, signed in to the account that owns it.',
     denied: 'This can’t open its part of the database yet. It needs its own rule there first. Your journal isn’t affected.',
   };
-  const box = (h, p) => { app.trouble = p; list(); $('view').innerHTML = `<section class="band"><h1>${h}</h1><p>${p}</p></section>`; $('food-view').innerHTML = $('calendar-view').innerHTML = $('view').innerHTML; $('tabs').innerHTML = $('food-tabs').innerHTML = $('foot').innerHTML = ''; };
+  const box = (h, p) => { app.trouble = p; list(); $('view').innerHTML = `<section class="band"><h1>${h}</h1><p>${p}</p></section>`; $('food-view').innerHTML = $('calendar-view').innerHTML = $('habits-view').innerHTML = $('view').innerHTML; $('tabs').innerHTML = $('food-tabs').innerHTML = $('foot').innerHTML = ''; };
   // Called with a store once someone is signed in, and end() when they sign out.
   app.begin = async s => {
     app.end(); const mine = store = await s; box('Opening <em>your plan</em>', 'Getting your workouts and check-offs.');
@@ -2845,9 +2974,9 @@ Goals.calendar = (() => {
     });
   };
   app.end = () => { if (store && store.stop) store.stop(); store = null; ready = false; app.data = Goals.store.empty(); Goals.today.clear(); evening.clear(); gcal.end(); if ($('sheet').open) $('sheet').close(); app.ui.sheet = null; };
-  Goals.app = app; sec.init(app); food.init(app); evening.init(app); trackers.init(app); births.init(app); Goals.today.init(app); cal.init(app); gcal.init(app); list();
+  Goals.app = app; sec.init(app); food.init(app); evening.init(app); trackers.init(app); births.init(app); Goals.today.init(app); cal.init(app); gcal.init(app); habits.init(app); list();
   if (hot && hot.snapshot) hot.snapshot(() => ({ ui: app.ui, section }));
-  if (hot && hot.data && hot.data.ui) { Object.assign(app.ui, hot.data.ui); if (!app.ui.food) app.ui.food = food.start(); if (!app.ui.cal) app.ui.cal = cal.start(app.today); if (!sec.views[app.ui.tab]) app.ui.tab = 'workouts'; if (!food.views[app.ui.food.tab]) app.ui.food.tab = 'recipes'; show(MARKS[hot.data.section] ? hot.data.section : 'today'); } else route();
+  if (hot && hot.data && hot.data.ui) { Object.assign(app.ui, hot.data.ui); if (!app.ui.food) app.ui.food = food.start(); if (!app.ui.cal) app.ui.cal = cal.start(app.today); if (!app.ui.habits) app.ui.habits = habits.start(app.today); if (!sec.views[app.ui.tab]) app.ui.tab = 'workouts'; if (!food.views[app.ui.food.tab]) app.ui.food.tab = 'recipes'; show(MARKS[hot.data.section] ? hot.data.section : 'today'); } else route();
 })();
 </script>
 <script>
@@ -2894,6 +3023,10 @@ Goals.calendar = (() => {
     }
   });
 
+  if (navigator.standalone === true) {
+    document.getElementById('homeAddress').textContent = location.host + location.pathname.replace(/\/(index\.html)?$/, '');
+    document.getElementById('homeIcon').hidden = false; document.getElementById('googleBtn').hidden = true;
+  }
   function signIn() {
     auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
       .catch(err => alert('Sign-in failed: ' + err.message));
@@ -3109,6 +3242,11 @@ Goals.calendar = (() => {
   async function journalDays(from, to) {
     const snap = await db.ref('journals/'+currentUID).orderByKey().startAt(from).endAt(to).get();
     return snap.exists() ? Object.keys(snap.val()) : [];
+  }
+  // Every night with an entry, dates only: the database can list the names in a place without sending what's in them.
+  async function journalDates() {
+    const pass = await auth.currentUser.getIdToken(), r = await fetch(firebaseConfig.databaseURL+'/journals/'+currentUID+'.json?shallow=true&auth='+encodeURIComponent(pass));
+    if (!r.ok) throw Error('no list'); return Object.keys(await r.json() || {});
   }
   async function allDays() {
     const snap = await db.ref('journals/'+currentUID).get(), all = snap.exists() ? { ...snap.val() } : {};
